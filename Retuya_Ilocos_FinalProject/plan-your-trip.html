@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <h1>Plan Your Trip</h1>
+     <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Tourist Spots</a></li>
+                <li><a href="activities.html">Things to do</a></li>
+                <li><a href="history.html" > History & Culture</a></li>
+                <li><a href="plan-your-trip.html"  class="active" >Travel Guide</a></li>
+            </ul>
+        </nav>
+        <hr>
+    </header>
+
+    <video autoplay muted loop class="video-background">
+        <source src="ilocosvid(1).mp4" type="video/mp4">
+    </video>
+
+       <!-- Carousel -->
+    <div class="carousel">
+        <div class="slide active">
+            <img src="images/hundred-island.jpg" alt="Top Destinations">
+            <div class="overlay">
+                <h2>Top Destinations</h2>
+                <ul>
+                    <li>Vigan City - Spanish colonial streets and kalesa rides</li>
+                    <li>Bangui Windmills - Iconic wind turbines by the sea</li>
+                    <li>Pagudpud Beaches - Clear waters and white sand</li>
+                    <li>Paoay Sand Dunes - Adventure with 4x4 rides and sandboarding</li>
+                    <li>Pangasinan Hundred Islands - Island hopping and snorkeling</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/food.jpg" alt="Ilocano Food">
+            <div class="overlay">
+                <h2>Local Food</h2>
+                <ul>
+                    <li>Pinakbet - Mixed vegetables with shrimp paste</li>
+                    <li>Bagnet - Crispy fried pork belly</li>
+                    <li>Dinengdeng - Vegetable stew with fish or shrimp</li>
+                    <li>Vigan Longganisa - Local sausage with garlic flavor</li>
+                    <li>Empanada - Stuffed pastry with vegetables and meat</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/pagudpud.jpg" alt="Festivals">
+            <div class="overlay">
+                <h2>Festivals</h2>
+                <ul>
+                    <li>Guling-Guling Festival - Paoay, pre-Lenten celebration</li>
+                    <li>Tobacco Festival - Celebrates the tobacco harvest</li>
+                    <li>Dinengdeng Festival - Highlights Ilocano dishes and culture</li>
+                    <li>Pista'y Dayat - Pangasinan, festival of the sea</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/vigan-philippines-city-guide++things-to-do-see.webp" alt="Activities">
+            <div class="overlay">
+                <h2>To Do</h2>
+                <ul>
+                    <li>Ride kalesa in Vigan</li>
+                    <li>Surf and relax at Pagudpud beaches</li>
+                    <li>Try sandboarding at Paoay Sand Dunes</li>
+                    <li>Island hopping in Hundred Islands</li>
+                    <li>Visit historic churches and museums</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let index = 0;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+        }
+
+        document.querySelector('.next').addEventListener('click', () => {
+            index = (index + 1) % slides.length;
+            showSlide(index);
+        });
+
+        document.querySelector('.prev').addEventListener('click', () => {
+            index = (index - 1 + slides.length) % slides.length;
+            showSlide(index);
+        });
+
+        setInterval(() => {
+            index = (index + 1) % slides.length;
+            showSlide(index);
+        }, 6000);
+    </script>
+
+    <!-- Essentials-->
+
+    <hr>
+    <br>
+    <br>
+
+    <h1 class="head"> Travel Packing List </h1>
+    <br>
+<div class="lists">
+    <br>
+    <h2>Essentials</h2>
+    <br>
+    <ul class="nice-list">
+        <li>Passport/ ID/ Drivers license</li>
+        <li>Travel Tickets</li>
+        <li>Wallet/cash+card</li>
+        <li> Phone & charger</li>
+        <li>Makeup</li>
+        <li>Deodorant/Shampoo</li>
+        <li>Sunscreen</li>
+    </ul>
+</div>
+<div class="lists">
+    <br>
+    <h2>Clothing</h2>
+    <br>
+    <ul class="nice-list">
+        <li>T-shirt</li>
+        <li>Pants/Skirt</li>
+        <li>Underwear</li>
+        <li>Jacket or sweatshirt</li>
+        <li>Sandals</li>
+        <li>Swimsuit</li>
+        <li>Socks</li>
+    </ul>
+</div>
+<div class="lists">
+    <h2> Extras </h2>
+    <br>
+    <ul class="nice-list">
+        <li>Snacks</li>
+        <li>Travel Pillow</li>
+        <li>Sunglasses</li>
+        <li>Maps/guidebook</li>
+        <li>Books</li>
+        <li>Facemasks</li>
+        <li>Handsanitizer</li>
+    </ul>
+</div>
+    <br>
+    <br>
+    <hr>
+    <br>
+    <h1 class="cont">Contact Us</h1>
+    <br>
+
+<section class="content">
+    <div class="contact-section">
+        <div class="contact-form">
+            <h2>Plan Your Visit</h2>
+            <form action="#" method="post">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="visit-date">Planned Visit Date</label>
+                <input type="date" id="visit-date" name="visit-date" required>
+
+                <label for="travelers">Number of Travelers</label>
+                <input type="number" id="travelers" name="travelers" placeholder="e.g. 4" min="1" required>
+
+                <label for="message">Your / More Questions</label>
+                <textarea id="message" name="message" rows="5" placeholder="Ask us anything..."></textarea>
+
+                <button type="submit" class="contact-send">Send Message</button>
+            </form>
+        <div>
+    </div>
+</section>
+
+
+
+ <footer class="foot1">
+    <p>© 2025 Ilocos Region I. All rights reserved.</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/ja_naana/" class="instagram">
+            <img src="logo_images/Instagram_logo_2022.svg.png" alt="insta">
+        </a>
+        <a href="https://www.facebook.com/janamariz.retuya" class="facebook">
+            <img src="logo_images/Facebook_f_logo_(2019).svg.webp" alt="facebook">
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>
